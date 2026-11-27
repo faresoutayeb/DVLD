@@ -6,6 +6,12 @@
 ### 1. Business Overview
 An introduction to the DVLD (Driving & Vehicle License Department) system, explaining its main purpose, business requirements, and the services it provides. This video demonstrates the application's main features and how it manages the different driving license processes.
 
+<a href="https://www.youtube.com/watch?v=NrwfVyN3FWY&t=934s">
+  <img src="https://img.youtube.com/vi/NrwfVyN3FWY&t=934s/maxresdefault.jpg"
+       alt="Watch DVLD Video"
+       width="700">
+</a>
+
 ![Business Overview](https://img.youtube.com/vi/90p0m7gNDOE&t=22s/0.jpg)
 
 ### 2. Database Design
