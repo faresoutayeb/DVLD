@@ -6,23 +6,17 @@
 ### 1. Business Overview
 An introduction to the DVLD (Driving & Vehicle License Department) system, explaining its main purpose, business requirements, and the services it provides. This video demonstrates the application's main features and how it manages the different driving license processes.
 
-<a href="https://www.youtube.com/watch?v=NrwfVyN3FWY&t=934s">
-  <img src="https://img.youtube.com/vi/NrwfVyN3FWY&t=934s/maxresdefault.jpg"
-       alt="Watch DVLD Video"
-       width="700">
-</a>
-
-![Business Overview](https://img.youtube.com/vi/90p0m7gNDOE&t=22s/0.jpg)
+[![Business Overview Video](Images/DVLD-Business-Overview.png)](https://www.youtube.com/watch?v=YCu654N5R0w&t=80s)
 
 ### 2. Database Design
 An overview of the database design and structure, covering the main tables, relationships, constraints, and stored procedures. This video explains how the database is organized to support the application's business operations and maintain data integrity.
 
-![Database Design](https://img.youtube.com/vi/90p0m7gNDOE/0.jpg)
+[![Database Design Video](Images/DVLD-Database-Design.png)](https://www.youtube.com/watch?v=90p0m7gNDOE&t=34s)
 
 ### 3. Technical Overview
 An overview of the technical implementation of the DVLD project, covering its architecture, technologies, and programming concepts. This video explores the application layers, OOP principles, advanced C# and .NET features, database integration, security, and permission management.
 
-![Technical Overview](https://img.youtube.com/vi/NrwfVyN3FWY&t=934s/0.jpg)
+[![Database Design Video](Images/DVLD-Technical-Overview.png)](https://www.youtube.com/watch?v=NrwfVyN3FWY&t=936s)
 
 ## Project Overview
 
