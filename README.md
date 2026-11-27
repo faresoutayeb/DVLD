@@ -6,17 +6,17 @@
 ### 1. Business Overview
 An introduction to the DVLD (Driving & Vehicle License Department) system, explaining its main purpose, business requirements, and the services it provides. This video demonstrates the application's main features and how it manages the different driving license processes.
 
-[Watch Business Overview](YOUR_VIDEO_LINK)
+[Watch Business Overview](https://www.youtube.com/watch?v=YCu654N5R0w&t=76s)
 
 ### 2. Database Design
 An overview of the database design and structure, covering the main tables, relationships, constraints, and stored procedures. This video explains how the database is organized to support the application's business operations and maintain data integrity.
 
-[Watch Database Design](YOUR_VIDEO_LINK)
+[Watch Database Design](https://www.youtube.com/watch?v=90p0m7gNDOE&t=19s)
 
 ### 3. Technical Overview
 An overview of the technical implementation of the DVLD project, covering its architecture, technologies, and programming concepts. This video explores the application layers, OOP principles, advanced C# and .NET features, database integration, security, and permission management.
 
-[Watch Technical Overview](YOUR_VIDEO_LINK)
+[Watch Technical Overview](https://www.youtube.com/watch?v=NrwfVyN3FWY&t=922s)
 
 ## Project Overview
 
@@ -38,7 +38,7 @@ The project was developed to simulate a real-world driving license management sy
 ## Technologies Used
 
 - C#
-- .NET Windows Forms
+- .NET Windows Forms (WinForms)
 - SQL Server
 - ADO.NET
 - Guna UI2
@@ -46,28 +46,70 @@ The project was developed to simulate a real-world driving license management sy
 
 ## Project Architecture
 
-The application follows a layered architecture to separate responsibilities and improve maintainability.
+The application follows a **Three-Tier Architecture** to separate responsibilities and improve maintainability.
 
 - **Presentation Layer:** Handles the user interface and user interactions.
 - **Business Logic Layer (BLL):** Handles business rules and application operations.
 - **Data Access Layer (DAL):** Handles communication with the SQL Server database.
 
-## Advanced Concepts & Implementation
+## C# & .NET Concepts
 
 Throughout the project, several C# and .NET concepts were applied in practical scenarios:
 
 - Object-Oriented Programming (OOP).
-- Generics and Reflection.
-- Delegates and Events.
-- Multithreading and Asynchronous Programming.
-- Bitwise Operations for permissions management.
-- Password Hashing and Salting.
+- Inheritance, Polymorphism, Abstract Classes, and Interfaces.
+- Generics and Generic Constraints.
+- Delegates and Multicast Delegates.
+- Events and Event Handling.
+- Reflection.
+- Extension Methods and Operator Overloading.
+- Asynchronous Programming (`async/await`).
+- Multithreading and Thread Synchronization.
+- Resource Management (`IDisposable`, `using`).
+- Collections, DataTables, DataSets, and DataReaders.
+- Windows Registry and File Handling.
+
+## Security & Permissions
+
+- User Authentication and Authorization.
+- Password Hashing and Salting using PBKDF2.
 - Encryption and Windows Credential Manager.
+- Role-Based and User-Specific Permissions.
+- Bitwise Operations for Permission Management.
+- Account Locking and Login Management.
+
+## Exception Handling & Logging
+
+- Centralized Exception Handling.
+- Custom Exception Handling.
+- Error Logging to Files.
+- Exception Tracking and Management.
 
 ## Database
 
-The application uses SQL Server to store and manage its data. The database includes relational tables, constraints, relationships, and stored procedures to support the application's operations and maintain data integrity.
+The application uses **SQL Server** to store and manage its data. The database includes relational tables, constraints, relationships, and stored procedures to support the application's operations and maintain data integrity.
 
+Database concepts and technologies include:
+
+- Relational Database Design.
+- Primary Keys and Foreign Keys.
+- Database Relationships and Normalization.
+- Constraints and Data Integrity.
+- SQL Joins and Subqueries.
+- Views and SQL Functions.
+- Stored Procedures.
+- SQL Transactions.
+- ADO.NET and Database Connectivity.
+- Synchronous and Asynchronous Database Operations.
+
+## Development Tools & Practices
+
+- Visual Studio.
+- SQL Server Management Studio (SSMS).
+- Git and GitHub.
+- Debugging and Troubleshooting.
+- Separation of Concerns.
+- Code Reusability and Maintainability.
 ## Getting Started
 
 1. Clone or download this repository.
