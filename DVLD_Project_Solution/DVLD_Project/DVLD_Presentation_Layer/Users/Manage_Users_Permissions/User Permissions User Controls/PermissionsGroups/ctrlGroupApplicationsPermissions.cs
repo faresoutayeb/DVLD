@@ -1,4 +1,4 @@
-﻿using DVLD_Bussiness_Layer;
+using DVLD_Bussiness_Layer;
 using DVLD_Presentation_Layer.Properties;
 using Guna.UI2.WinForms;
 using System;
@@ -108,7 +108,7 @@ namespace DVLD_Presentation_Layer.Users.Manage_Users_Permissions.User_Permission
 
             bool IsHasPermissionsForManageNewLocalDrivingLicenseApplications =
                 CurrentUser.UserPermissionsInfo.HasPermissionFor(
-                    clsUserPermissions.enPermissions.ManageNewLocalDrivingLicenseApplications);
+                    clsUserPermissions.enPermissions.ManageLocalDrivingLicenseApplications);
 
             bool IsHasPermissionsForEditApplicationType =
                 CurrentUser.UserPermissionsInfo.HasPermissionFor(
