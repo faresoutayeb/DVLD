@@ -1,4 +1,4 @@
-﻿using DVLD_Bussiness_Layer;
+using DVLD_Bussiness_Layer;
 using DVLD_Presentation_Layer.Properties;
 using Guna.UI2.WinForms;
 using System;
