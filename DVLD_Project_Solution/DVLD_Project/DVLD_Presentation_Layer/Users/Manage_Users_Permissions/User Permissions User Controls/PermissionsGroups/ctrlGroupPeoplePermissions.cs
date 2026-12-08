@@ -1,4 +1,4 @@
-﻿using DVLD_Bussiness_Layer;
+using DVLD_Bussiness_Layer;
 using DVLD_Presentation_Layer.Properties;
 using Guna.UI2.WinForms;
 using System;
@@ -78,34 +78,22 @@ namespace DVLD_Presentation_Layer.Users.Manage_Users_Permissions.User_Permission
         private void SetLablesControls(clsUser CurrentUser)
         {
             // People
-            bool IsHasPermissionsForManagePeople =
-                CurrentUser.UserPermissionsInfo.HasPermissionFor(
-                    clsUserPermissions.enPermissions.ManagePeople);
+            bool IsHasPermissionsForManagePeople = CurrentUser.UserPermissionsInfo.HasPermissionFor( clsUserPermissions.enPermissions.ManagePeople);
 
-            bool IsHasPermissionsForAddEditPerson =
-                CurrentUser.UserPermissionsInfo.HasPermissionFor(
-                    clsUserPermissions.enPermissions.AddEditPerson);
+            bool IsHasPermissionsForAddEditPerson =   CurrentUser.UserPermissionsInfo.HasPermissionFor( clsUserPermissions.enPermissions.AddEditPerson);
 
-            bool IsHasPermissionsForDeletePerson =
-                CurrentUser.UserPermissionsInfo.HasPermissionFor(
-                    clsUserPermissions.enPermissions.DeletePerson);
+            bool IsHasPermissionsForDeletePerson =  CurrentUser.UserPermissionsInfo.HasPermissionFor(  clsUserPermissions.enPermissions.DeletePerson);
 
             CurrentUserPermissions = new UserPermissions(
                 IsHasPermissionsForManagePeople,
                 IsHasPermissionsForAddEditPerson,
                 IsHasPermissionsForDeletePerson);
 
-            SetLablesControlsValue(
-                btnManagePeopleValue,
-                IsHasPermissionsForManagePeople);
+            SetLablesControlsValue( btnManagePeopleValue,IsHasPermissionsForManagePeople);
 
-            SetLablesControlsValue(
-                btnAddEditPersonValue,
-                IsHasPermissionsForAddEditPerson);
+            SetLablesControlsValue( btnAddEditPersonValue, IsHasPermissionsForAddEditPerson);
 
-            SetLablesControlsValue(
-                btnDeletePersonValue,
-                IsHasPermissionsForDeletePerson);
+            SetLablesControlsValue( btnDeletePersonValue, IsHasPermissionsForDeletePerson);
         }
 
         public async Task LoadUserPermissions(int userID)
