@@ -1,4 +1,4 @@
-﻿using DVLD_Bussiness_Layer;
+using DVLD_Bussiness_Layer;
 using DVLD_Presentation_Layer.Properties;
 using Guna.UI2.WinForms;
 using System;
@@ -86,8 +86,8 @@ namespace DVLD_Presentation_Layer.Users.Manage_Users_Permissions.User_Permission
 
             bool IsHasPermissionsForManageUsers = CurrentUser.UserPermissionsInfo.HasPermissionFor(clsUserPermissions.enPermissions.ManageUsers);
             bool IsHasPermissionsForAddEditUser = CurrentUser.UserPermissionsInfo.HasPermissionFor(clsUserPermissions.enPermissions.AddEditUser);
-            bool IsHasPermissionsForEditUserPassword = CurrentUser.UserPermissionsInfo.HasPermissionFor(clsUserPermissions.enPermissions.ManageUsers);
-            bool IsHasPermissionsForDeleteUser = CurrentUser.UserPermissionsInfo.HasPermissionFor(clsUserPermissions.enPermissions.ManageUsers);
+            bool IsHasPermissionsForEditUserPassword = CurrentUser.UserPermissionsInfo.HasPermissionFor(clsUserPermissions.enPermissions.EditUserPassword);
+            bool IsHasPermissionsForDeleteUser = CurrentUser.UserPermissionsInfo.HasPermissionFor(clsUserPermissions.enPermissions.DeleteUser);
 
             CurrentUserPermissions = new UserPermissions(IsHasPermissionsForManageUsers, IsHasPermissionsForAddEditUser, IsHasPermissionsForEditUserPassword, IsHasPermissionsForDeleteUser);
 
