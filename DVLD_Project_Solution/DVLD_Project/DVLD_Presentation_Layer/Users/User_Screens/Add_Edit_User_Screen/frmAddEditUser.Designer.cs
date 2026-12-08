@@ -1,4 +1,4 @@
-﻿using GlobalCustomControls;
+using GlobalCustomControls;
 
 namespace DVLD_Presentation_Layer.Users.User_Screens
 {
@@ -41,6 +41,7 @@ namespace DVLD_Presentation_Layer.Users.User_Screens
             this.tbctrlPersonalInfo = new System.Windows.Forms.TabPage();
             this.ctrlFilterPersonInformation1 = new DVLD_Presentation_Layer.Person.PersonControles.ctrlFilterPersonInformation();
             this.tbctrlLoginInfo = new System.Windows.Forms.TabPage();
+            this.lblCustomPermissions = new System.Windows.Forms.LinkLabel();
             this.guna2HtmlLabel2 = new Guna.UI2.WinForms.Guna2HtmlLabel();
             this.lblUserIdValue = new Guna.UI2.WinForms.Guna2HtmlLabel();
             this.cbRoles = new Guna.UI2.WinForms.Guna2ComboBox();
@@ -50,7 +51,6 @@ namespace DVLD_Presentation_Layer.Users.User_Screens
             this.txtbUserName = new Guna.UI2.WinForms.Guna2TextBox();
             this.txtBPassword = new Guna.UI2.WinForms.Guna2TextBox();
             this.guna2HtmlLabel1 = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            this.lblCustomPermissions = new Guna.UI2.WinForms.Guna2HtmlLabel();
             this.chkLockUser = new Guna.UI2.WinForms.Guna2CheckBox();
             this.guna2BorderlessForm1 = new Guna.UI2.WinForms.Guna2BorderlessForm(this.components);
             this.guna2HtmlLabel3 = new Guna.UI2.WinForms.Guna2HtmlLabel();
@@ -195,6 +195,7 @@ namespace DVLD_Presentation_Layer.Users.User_Screens
             this.tbctrlPersonalInfo.Size = new System.Drawing.Size(681, 378);
             this.tbctrlPersonalInfo.TabIndex = 0;
             this.tbctrlPersonalInfo.Text = "Personal Info";
+            this.tbctrlPersonalInfo.Click += new System.EventHandler(this.tbctrlPersonalInfo_Click);
             // 
             // ctrlFilterPersonInformation1
             // 
@@ -213,6 +214,7 @@ namespace DVLD_Presentation_Layer.Users.User_Screens
             // tbctrlLoginInfo
             // 
             this.tbctrlLoginInfo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(1)))), ((int)(((byte)(10)))), ((int)(((byte)(25)))));
+            this.tbctrlLoginInfo.Controls.Add(this.lblCustomPermissions);
             this.tbctrlLoginInfo.Controls.Add(this.guna2HtmlLabel2);
             this.tbctrlLoginInfo.Controls.Add(this.lblUserIdValue);
             this.tbctrlLoginInfo.Controls.Add(this.cbRoles);
@@ -222,7 +224,6 @@ namespace DVLD_Presentation_Layer.Users.User_Screens
             this.tbctrlLoginInfo.Controls.Add(this.txtbUserName);
             this.tbctrlLoginInfo.Controls.Add(this.txtBPassword);
             this.tbctrlLoginInfo.Controls.Add(this.guna2HtmlLabel1);
-            this.tbctrlLoginInfo.Controls.Add(this.lblCustomPermissions);
             this.tbctrlLoginInfo.Controls.Add(this.chkLockUser);
             this.tbctrlLoginInfo.Location = new System.Drawing.Point(4, 44);
             this.tbctrlLoginInfo.Name = "tbctrlLoginInfo";
@@ -230,6 +231,18 @@ namespace DVLD_Presentation_Layer.Users.User_Screens
             this.tbctrlLoginInfo.Size = new System.Drawing.Size(681, 378);
             this.tbctrlLoginInfo.TabIndex = 1;
             this.tbctrlLoginInfo.Text = "LoginInfo";
+            // 
+            // lblCustomPermissions
+            // 
+            this.lblCustomPermissions.AutoSize = true;
+            this.lblCustomPermissions.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F);
+            this.lblCustomPermissions.Location = new System.Drawing.Point(441, 98);
+            this.lblCustomPermissions.Name = "lblCustomPermissions";
+            this.lblCustomPermissions.Size = new System.Drawing.Size(148, 18);
+            this.lblCustomPermissions.TabIndex = 63;
+            this.lblCustomPermissions.TabStop = true;
+            this.lblCustomPermissions.Text = "Custom Permissions";
+            this.lblCustomPermissions.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.lblCustomPermissions_LinkClicked);
             // 
             // guna2HtmlLabel2
             // 
@@ -321,7 +334,7 @@ namespace DVLD_Presentation_Layer.Users.User_Screens
             this.chkIsActive.CheckMarkColor = System.Drawing.Color.Black;
             this.chkIsActive.Font = new System.Drawing.Font("Microsoft Sans Serif", 12.25F);
             this.chkIsActive.ForeColor = System.Drawing.Color.White;
-            this.chkIsActive.Location = new System.Drawing.Point(486, 146);
+            this.chkIsActive.Location = new System.Drawing.Point(487, 136);
             this.chkIsActive.Name = "chkIsActive";
             this.chkIsActive.Size = new System.Drawing.Size(92, 24);
             this.chkIsActive.TabIndex = 27;
@@ -331,6 +344,7 @@ namespace DVLD_Presentation_Layer.Users.User_Screens
             this.chkIsActive.UncheckedState.BorderThickness = 1;
             this.chkIsActive.UncheckedState.FillColor = System.Drawing.Color.White;
             this.chkIsActive.UseVisualStyleBackColor = false;
+            this.chkIsActive.CheckedChanged += new System.EventHandler(this.chkIsActive_CheckedChanged);
             // 
             // txtBConfirmPassword
             // 
@@ -411,17 +425,6 @@ namespace DVLD_Presentation_Layer.Users.User_Screens
             this.guna2HtmlLabel1.TabIndex = 25;
             this.guna2HtmlLabel1.Text = "User Role";
             // 
-            // lblCustomPermissions
-            // 
-            this.lblCustomPermissions.BackColor = System.Drawing.Color.Transparent;
-            this.lblCustomPermissions.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Underline, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblCustomPermissions.ForeColor = System.Drawing.Color.Blue;
-            this.lblCustomPermissions.Location = new System.Drawing.Point(448, 101);
-            this.lblCustomPermissions.Name = "lblCustomPermissions";
-            this.lblCustomPermissions.Size = new System.Drawing.Size(141, 20);
-            this.lblCustomPermissions.TabIndex = 26;
-            this.lblCustomPermissions.Text = "Custom permissions";
-            // 
             // chkLockUser
             // 
             this.chkLockUser.AutoSize = true;
@@ -433,7 +436,7 @@ namespace DVLD_Presentation_Layer.Users.User_Screens
             this.chkLockUser.CheckMarkColor = System.Drawing.Color.Black;
             this.chkLockUser.Font = new System.Drawing.Font("Microsoft Sans Serif", 12.25F);
             this.chkLockUser.ForeColor = System.Drawing.Color.White;
-            this.chkLockUser.Location = new System.Drawing.Point(353, 146);
+            this.chkLockUser.Location = new System.Drawing.Point(354, 136);
             this.chkLockUser.Name = "chkLockUser";
             this.chkLockUser.Size = new System.Drawing.Size(105, 24);
             this.chkLockUser.TabIndex = 23;
@@ -443,6 +446,7 @@ namespace DVLD_Presentation_Layer.Users.User_Screens
             this.chkLockUser.UncheckedState.BorderThickness = 1;
             this.chkLockUser.UncheckedState.FillColor = System.Drawing.Color.White;
             this.chkLockUser.UseVisualStyleBackColor = false;
+            this.chkLockUser.CheckedChanged += new System.EventHandler(this.chkLockUser_CheckedChanged);
             // 
             // guna2BorderlessForm1
             // 
@@ -572,7 +576,6 @@ namespace DVLD_Presentation_Layer.Users.User_Screens
         private Guna.UI2.WinForms.Guna2TextBox txtbUserName;
         private Guna.UI2.WinForms.Guna2CheckBox chkIsActive;
         private Guna.UI2.WinForms.Guna2HtmlLabel guna2HtmlLabel1;
-        private Guna.UI2.WinForms.Guna2HtmlLabel lblCustomPermissions;
         private Guna.UI2.WinForms.Guna2CheckBox chkLockUser;
         private System.Windows.Forms.ErrorProvider errorProvider1;
         public Person.PersonControles.ctrlFilterPersonInformation ctrlFilterPersonInformation1;
@@ -583,5 +586,6 @@ namespace DVLD_Presentation_Layer.Users.User_Screens
         private Guna.UI2.WinForms.Guna2ControlBox guna2ControlBox1;
         private Guna.UI2.WinForms.Guna2ControlBox btnMinimize;
         private Guna.UI2.WinForms.Guna2ControlBox btnMaximaze;
+        private System.Windows.Forms.LinkLabel lblCustomPermissions;
     }
 }
