@@ -1,4 +1,4 @@
-﻿using DVLD_Bussiness_Layer;
+using DVLD_Bussiness_Layer;
 using DVLD_Presentation_Layer.Properties;
 using Guna.UI2.WinForms;
 using System;
@@ -38,6 +38,7 @@ namespace DVLD_Presentation_Layer.Users.Manage_Users_Permissions.User_Permission
             private bool _replaceDamagedOrLostLicense;
             private bool _viewLocalLicense;
             private bool _viewLicenseHistory;
+            private bool _viewDrivers;
 
             // Parameterized constructor
             public UserPermissions(
@@ -46,7 +47,9 @@ namespace DVLD_Presentation_Layer.Users.Manage_Users_Permissions.User_Permission
                 bool renewLicense,
                 bool replaceDamagedOrLostLicense,
                 bool viewLocalLicense,
-                bool viewLicenseHistory)
+                bool viewLicenseHistory,
+                bool ViewDrivers
+                )
             {
                 _manageLocalLicenses = manageLocalLicenses;
                 _issueNewDrivingLicense = issueNewDrivingLicense;
@@ -54,6 +57,7 @@ namespace DVLD_Presentation_Layer.Users.Manage_Users_Permissions.User_Permission
                 _replaceDamagedOrLostLicense = replaceDamagedOrLostLicense;
                 _viewLocalLicense = viewLocalLicense;
                 _viewLicenseHistory = viewLicenseHistory;
+                _viewDrivers = ViewDrivers;
             }
 
             // Public get-only properties
@@ -105,7 +109,7 @@ namespace DVLD_Presentation_Layer.Users.Manage_Users_Permissions.User_Permission
             // Local Licenses
             bool IsHasPermissionsForManageLocalLicenses =
                 CurrentUser.UserPermissionsInfo.HasPermissionFor(
-                    clsUserPermissions.enPermissions.ManageLocalLicenses);
+                    clsUserPermissions.enPermissions.ManageLocalDrivingLicenseApplications);
 
             bool IsHasPermissionsForIssueNewDrivingLicense =
                 CurrentUser.UserPermissionsInfo.HasPermissionFor(
@@ -127,13 +131,14 @@ namespace DVLD_Presentation_Layer.Users.Manage_Users_Permissions.User_Permission
                 CurrentUser.UserPermissionsInfo.HasPermissionFor(
                     clsUserPermissions.enPermissions.ViewLicenseHistory);
 
+            bool IsHasPermissionsForViewDrivers =  CurrentUser.UserPermissionsInfo.HasPermissionFor( clsUserPermissions.enPermissions.ViewDrivers);
             CurrentUserPermissions = new UserPermissions(
                 IsHasPermissionsForManageLocalLicenses,
                 IsHasPermissionsForIssueNewDrivingLicense,
                 IsHasPermissionsForRenewLicense,
                 IsHasPermissionsForReplaceDamagedOrLostLicense,
                 IsHasPermissionsForViewLocalLicense,
-                IsHasPermissionsForViewLicenseHistory);
+                IsHasPermissionsForViewLicenseHistory, IsHasPermissionsForViewDrivers);
 
             SetLablesControlsValue(
                 btnManageLocalLicensesValue,
@@ -158,6 +163,10 @@ namespace DVLD_Presentation_Layer.Users.Manage_Users_Permissions.User_Permission
             SetLablesControlsValue(
                 btnViewLicenseHistoryValue,
                 IsHasPermissionsForViewLicenseHistory);
+
+                        SetLablesControlsValue(
+                btnViewDrivers,
+                IsHasPermissionsForViewDrivers);
         }
 
         public async Task LoadUserPermissions(int userID)
