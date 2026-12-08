@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Data;
 using System.Data.SqlClient;
 using System.Data.SqlTypes;
@@ -314,8 +314,6 @@ namespace DVLD_Data_Access_Layer
                                     IsActive = (bool)reader["IsActive"],
 
                                     RoleID = (reader["RoleID"] != DBNull.Value) ? (int)reader["RoleID"] : -1,
-
-
 
                                     SignUpDateTime = (DateTime)reader["SignUpDateTime"],
                                     IsLocked = (bool)reader["IsLocked"]
