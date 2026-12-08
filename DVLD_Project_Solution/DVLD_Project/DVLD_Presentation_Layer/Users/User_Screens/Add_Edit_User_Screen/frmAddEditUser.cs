@@ -1,4 +1,4 @@
-﻿using DVLD_Bussiness_Layer;
+using DVLD_Bussiness_Layer;
 using DVLD_Bussiness_Layer.CustomAttributes;
 using DVLD_Bussiness_Layer.GlobalClasses;
 using DVLD_Presentation_Layer.Manage_Users_Permissions.User_Permissions_Screens;
@@ -85,7 +85,7 @@ namespace DVLD_Presentation_Layer.Users.User_Screens
             txtBConfirmPassword.Text = "";
             chkIsActive.Checked = true;
             chkLockUser.Checked = false;
-            lblCustomPermissions.Enabled= false;
+            lblCustomPermissions.Enabled= true;
                 btnNext.Visible = false;
                 _User = new clsUser();
                await FillRolesCombobox();
@@ -318,17 +318,31 @@ namespace DVLD_Presentation_Layer.Users.User_Screens
                     }
 
 
-                    _User.RoleID = SelectedUserRoleID;
                     _User.UserName = EntredUserName;
                     _User.Password = txtBConfirmPassword.Text.Trim();
                     _User.IsActive = (chkIsActive.Checked) ? true : false;
 
                     _User.PersonID = ctrlFilterPersonInformation1.PersonId;
-                    if(!clsValidation.IsValid(_User))
+
+                    if(_User.RoleID != SelectedUserRoleID)
+                    {
+                        
+                        _User.UserPermissionsInfo.Permisions= SelectedUserRoleTask.Permissions;
+                        if(! await _User.UserPermissionsInfo.Save())
+                        {
+                            MessageBox.Show("erroe when updating user permissions");
+
+                            return;
+                        }
+
+                    }
+                    _User.RoleID = SelectedUserRoleID;
+                    if (!clsValidation.IsValid(_User))
                     {
                         //MessageBox.Show("User object is not valid ");
                         return;
                     }
+
                     if (await _User.SaveAsync())
                     {
 
@@ -351,7 +365,7 @@ namespace DVLD_Presentation_Layer.Users.User_Screens
                 {
                     string EntredUserName=  txtbUserName.Text.Trim();
                     
-                    if (_User.UserName!= EntredUserName && await clsUser.IsUserNameAlreadyTakenAsync(EntredUserName))
+                    if (_User.UserName != EntredUserName && await clsUser.IsUserNameAlreadyTakenAsync(EntredUserName))
                     {
 
                         if(MessageBox.Show("User Name Already Taken","Error",MessageBoxButtons.RetryCancel,MessageBoxIcon.Error) == DialogResult.Retry)
@@ -366,18 +380,30 @@ namespace DVLD_Presentation_Layer.Users.User_Screens
                     {
                         clsGlobalUserInfo.CurrentLogInUser = _User;
                     }
-                    if (SelectedUserRoleID != _User.RoleID)
+                    if ((SelectedUserRoleID != _User.RoleID) && !_User.IsAdmin())
                     {
-                        _User.RemoveCurrentRolePermissionsNumberFromPermissions();
+                        _User.UserPermissionsInfo.Permisions= await _User.UserPermissionsInfo.RemoveCurrentRolePermissionsNumberFromPermissions(_User.RoleID);
 
+                        _User.UserPermissionsInfo.Permisions += SelectedUserRoleTask.Permissions;
+                        if (!await _User.UserPermissionsInfo.Save())
+                        {
+                            MessageBox.Show("Error when updating user permissions");
+
+                            return;
+                        }
 
                     }
+         
                     _User.RoleID = SelectedUserRoleID;
-
+                    if (!clsValidation.IsValid(_User))
+                    {
+                        //MessageBox.Show("User object is not valid ");
+                        return;
+                    }
                     if ( await _User.SaveAsync())
                     {
 
-                        _WhenUserInfoUpdated(_User.UserID);
+                       _WhenUserInfoUpdated(_User.UserID);
                        await PerformLockingInLockingUser();
                     }
                     else
@@ -496,6 +522,33 @@ namespace DVLD_Presentation_Layer.Users.User_Screens
         {
             tabControl1.SelectedTab = tbctrlPersonalInfo;
             btnBack.Visible = false;
+        }
+
+        private void lblCustomPermissions_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            if (!clsGlobalUserInfo.CurrentLogInUser.IsAdmin())
+            {
+                clsGlobal.ShowAccessDeniedScreen();
+                return;
+            }
+            frmAddEditUserPermissions addEditUserPermissionsScreen = new frmAddEditUserPermissions(_User.UserID);
+            addEditUserPermissionsScreen.ShowDialog();
+
+        }
+
+        private void chkIsActive_CheckedChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void chkLockUser_CheckedChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void tbctrlPersonalInfo_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }
