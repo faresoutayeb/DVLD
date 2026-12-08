@@ -1,4 +1,4 @@
-﻿using DVLD_Bussiness_Layer;
+using DVLD_Bussiness_Layer;
 using DVLD_Presentation_Layer.Users.UserControles;
 using System;
 using System.Collections.Generic;
@@ -49,14 +49,14 @@ namespace DVLD_Presentation_Layer.Manage_Users_Permissions.User_Permissions_User
 
             // Applications
             SetLablesControlsValue(lblViewApplicationsValue, clsGlobalUserInfo.CurrentLogInUser.UserPermissionsInfo.HasPermissionFor(clsUserPermissions.enPermissions.ViewApplications));
-            SetLablesControlsValue(lblManageNewLocalDrivingLicenseApplicationsValue, clsGlobalUserInfo.CurrentLogInUser.UserPermissionsInfo.HasPermissionFor(clsUserPermissions.enPermissions.ManageNewLocalDrivingLicenseApplications));
+            SetLablesControlsValue(lblManageLocalDrivingLicenseApplicationsValue, clsGlobalUserInfo.CurrentLogInUser.UserPermissionsInfo.HasPermissionFor(clsUserPermissions.enPermissions.ManageLocalDrivingLicenseApplications));
             SetLablesControlsValue(lblEditApplicationTypeValue, clsGlobalUserInfo.CurrentLogInUser.UserPermissionsInfo.HasPermissionFor(clsUserPermissions.enPermissions.EditApplicationType));
             SetLablesControlsValue(lblEditApplicationTestTypeValue, clsGlobalUserInfo.CurrentLogInUser.UserPermissionsInfo.HasPermissionFor(clsUserPermissions.enPermissions.EditApplicationTestType));
             SetLablesControlsValue(lblDeleteApplicationValue, clsGlobalUserInfo.CurrentLogInUser.UserPermissionsInfo.HasPermissionFor(clsUserPermissions.enPermissions.DeleteApplication));
             SetLablesControlsValue(lblCancelApplicationValue, clsGlobalUserInfo.CurrentLogInUser.UserPermissionsInfo.HasPermissionFor(clsUserPermissions.enPermissions.CancellApplication));
 
             // Local Licenses
-            SetLablesControlsValue(lblManageLocalLicensesValue, clsGlobalUserInfo.CurrentLogInUser.UserPermissionsInfo.HasPermissionFor(clsUserPermissions.enPermissions.ManageLocalLicenses));
+            //SetLablesControlsValue(lblManageLocalLicensesValue, clsGlobalUserInfo.CurrentLogInUser.UserPermissionsInfo.HasPermissionFor(clsUserPermissions.enPermissions.ManageLocalDrivingLicenseApplications));
             SetLablesControlsValue(lblIssueFirstLicenseValue, clsGlobalUserInfo.CurrentLogInUser.UserPermissionsInfo.HasPermissionFor(clsUserPermissions.enPermissions.IssueNewDrivingLicense));
             SetLablesControlsValue(lblRenewLicenseValue, clsGlobalUserInfo.CurrentLogInUser.UserPermissionsInfo.HasPermissionFor(clsUserPermissions.enPermissions.RenewLicense));
             SetLablesControlsValue(lblReplaceDamagedOrLostLicenseValue, clsGlobalUserInfo.CurrentLogInUser.UserPermissionsInfo.HasPermissionFor(clsUserPermissions.enPermissions.ReplaceDamagedOrLostLicense));
@@ -104,14 +104,14 @@ namespace DVLD_Presentation_Layer.Manage_Users_Permissions.User_Permissions_User
 
             // Applications
             SetLablesControlsValue(lblViewApplicationsValue, CurrentUser.UserPermissionsInfo.HasPermissionFor(clsUserPermissions.enPermissions.ViewApplications));
-            SetLablesControlsValue(lblManageNewLocalDrivingLicenseApplicationsValue, CurrentUser.UserPermissionsInfo.HasPermissionFor(clsUserPermissions.enPermissions.ManageNewLocalDrivingLicenseApplications));
+            SetLablesControlsValue(lblManageLocalDrivingLicenseApplicationsValue, CurrentUser.UserPermissionsInfo.HasPermissionFor(clsUserPermissions.enPermissions.ManageLocalDrivingLicenseApplications));
             SetLablesControlsValue(lblEditApplicationTypeValue, CurrentUser.UserPermissionsInfo.HasPermissionFor(clsUserPermissions.enPermissions.EditApplicationType));
             SetLablesControlsValue(lblEditApplicationTestTypeValue, CurrentUser.UserPermissionsInfo.HasPermissionFor(clsUserPermissions.enPermissions.EditApplicationTestType));
             SetLablesControlsValue(lblDeleteApplicationValue, CurrentUser.UserPermissionsInfo.HasPermissionFor(clsUserPermissions.enPermissions.DeleteApplication));
             SetLablesControlsValue(lblCancelApplicationValue, CurrentUser.UserPermissionsInfo.HasPermissionFor(clsUserPermissions.enPermissions.CancellApplication));
 
             // Local Licenses
-            SetLablesControlsValue(lblManageLocalLicensesValue, CurrentUser.UserPermissionsInfo.HasPermissionFor(clsUserPermissions.enPermissions.ManageLocalLicenses));
+            //SetLablesControlsValue(lblManageLocalLicensesValue, CurrentUser.UserPermissionsInfo.HasPermissionFor(clsUserPermissions.enPermissions.ManageLocalDrivingLicenseApplications));
             SetLablesControlsValue(lblIssueFirstLicenseValue, CurrentUser.UserPermissionsInfo.HasPermissionFor(clsUserPermissions.enPermissions.IssueNewDrivingLicense));
             SetLablesControlsValue(lblRenewLicenseValue, CurrentUser.UserPermissionsInfo.HasPermissionFor(clsUserPermissions.enPermissions.RenewLicense));
             SetLablesControlsValue(lblReplaceDamagedOrLostLicenseValue, CurrentUser.UserPermissionsInfo.HasPermissionFor(clsUserPermissions.enPermissions.ReplaceDamagedOrLostLicense));
@@ -220,7 +220,7 @@ namespace DVLD_Presentation_Layer.Manage_Users_Permissions.User_Permissions_User
             lblDeleteUserValue.Text = "X";
 
             lblViewApplicationsValue.Text = "X";
-            lblManageNewLocalDrivingLicenseApplicationsValue.Text = "X";
+            lblManageLocalDrivingLicenseApplicationsValue.Text = "X";
             lblEditApplicationTypeValue.Text = "X";
             lblEditApplicationTestTypeValue.Text = "X";
             lblDeleteApplicationValue.Text = "X";
