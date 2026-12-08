@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Data;
 using System.Data.SqlClient;
 using System.Threading.Tasks;
@@ -13,7 +13,7 @@ namespace DVLD_Data_Access_Layer
         /// <summary>
         /// Represents information about a user's permissions.
         /// </summary>
-        public class stUserPermissionsInfo
+        public class clsUserPermissionsInfo
         {
 
             /// <summary>
@@ -30,6 +30,8 @@ namespace DVLD_Data_Access_Layer
             /// Gets or sets the numeric value representing the user's permissions.
             /// </summary>
             public long Permissions { get; set; } = 0;
+     
+
         }
 
         /// <summary>
@@ -43,7 +45,7 @@ namespace DVLD_Data_Access_Layer
         /// <exception cref="Exception">
         /// An exception encountered during database access is logged and rethrown.
         /// </exception>
-        public static async Task<stUserPermissionsInfo> GetPermissionsByIDAsync(
+        public static async Task<clsUserPermissionsInfo> GetPermissionsByIDAsync(
             int UserPermissionsID)
         {
 
@@ -65,12 +67,11 @@ namespace DVLD_Data_Access_Layer
 
                         await connection.OpenAsync();
 
-                        using (SqlDataReader reader =
-                            await command.ExecuteReaderAsync())
+                        using (SqlDataReader reader = await command.ExecuteReaderAsync())
                         {
                             if (await reader.ReadAsync())
                             {
-                                return new stUserPermissionsInfo
+                                return new clsUserPermissionsInfo
                                 {
                                     UserPermissionsID = UserPermissionsID,
                                     UserID = Convert.ToInt32(reader["UserID"]),
@@ -97,7 +98,7 @@ namespace DVLD_Data_Access_Layer
         }
 
 
-        public static stUserPermissionsInfo GetPermissionsByID(
+        public static clsUserPermissionsInfo GetPermissionsByID(
     int UserPermissionsID)
         {
 
@@ -124,7 +125,7 @@ namespace DVLD_Data_Access_Layer
                         {
                             if ( reader.Read())
                             {
-                                return new stUserPermissionsInfo
+                                return new clsUserPermissionsInfo
                                 {
                                     UserPermissionsID = UserPermissionsID,
                                     UserID = Convert.ToInt32(reader["UserID"]),
@@ -165,7 +166,7 @@ namespace DVLD_Data_Access_Layer
         /// <exception cref="Exception">
         /// An exception encountered during database access is logged and rethrown.
         /// </exception>
-        public static stUserPermissionsInfo GetPermissionsByUserID(
+        public static clsUserPermissionsInfo GetPermissionsByUserID(
             int UserID)
         {
 
@@ -177,7 +178,7 @@ namespace DVLD_Data_Access_Layer
                     new SqlConnection(clsDataAccessSettings.ConnectionString))
                 {
                     string query = @"
-                SELECT *
+                SELECT UserPermissionsID, Permissions
                 FROM dbo.UserPermissions
                 WHERE UserID = @UserID";
 
@@ -192,13 +193,12 @@ namespace DVLD_Data_Access_Layer
                         {
                             if (reader.Read())
                             {
-                                return new stUserPermissionsInfo
+                                return new clsUserPermissionsInfo
                                 {
                                     UserPermissionsID =
                                         Convert.ToInt32(reader["UserPermissionsID"]),
                                     UserID = UserID,
-                                    Permissions =
-                                        Convert.ToInt64(reader["Permissions"])
+                                    Permissions = Convert.ToInt64(reader["Permissions"])
                                 };
 
                             }
@@ -219,7 +219,7 @@ namespace DVLD_Data_Access_Layer
         }
 
 
-        public static async Task<stUserPermissionsInfo> GetPermissionsByUserIDAsync(
+        public static async Task<clsUserPermissionsInfo> GetPermissionsByUserIDAsync(
     int UserID)
         {
 
@@ -246,7 +246,7 @@ namespace DVLD_Data_Access_Layer
                         {
                             if ( await reader.ReadAsync())
                             {
-                                return new stUserPermissionsInfo
+                                return new clsUserPermissionsInfo
                                 {
                                     UserPermissionsID =
                                         Convert.ToInt32(reader["UserPermissionsID"]),
