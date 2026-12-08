@@ -1,4 +1,4 @@
-﻿using DVLD_Bussiness_Layer.CustomAttributes;
+using DVLD_Bussiness_Layer.CustomAttributes;
 using DVLD_Bussiness_Layer.GlobalClasses;
 using DVLD_Data_Access_Layer;
 using System;
@@ -17,6 +17,8 @@ namespace DVLD_Bussiness_Layer
     /// updating, retrieving, and deleting users, managing permissions, and
     /// checking user account existence.
     /// </summary>
+    /// 
+
     public class clsUser
     {
         /// <summary>
@@ -160,6 +162,8 @@ namespace DVLD_Bussiness_Layer
         /// Initializes a new user account with default values.
         /// The account is initialized in AddNew mode.
         /// </summary>
+        /// 
+
         public clsUser()
         {
             UserID = -1;
@@ -307,23 +311,6 @@ namespace DVLD_Bussiness_Layer
             );
         }
 
-        /// <summary>
-        /// Removes the current role's permissions from the user's permission set
-        /// when those role permissions are present.
-        /// </summary>
-        public async void RemoveCurrentRolePermissionsNumberFromPermissions()
-        {
-            long[] RolePermitions = await  clsUserPermissions.GetListOfRolePermissions(this.RoleID);
-
-            for (int i = 0; i < RolePermitions.Length; i++)
-            {
-                if ((RolePermitions[i] & UserPermissionsInfo.Permisions) == RolePermitions[i])
-                {
-                    UserPermissionsInfo.RemovePermission(
-                        (clsUserPermissions.enPermissions)RolePermitions[i]);
-                }
-            }
-        }
 
         /// <summary>
         /// Retrieves a user account using its username.
