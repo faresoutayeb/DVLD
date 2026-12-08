@@ -1,4 +1,4 @@
-﻿using DVLD_Data_Access_Layer;
+using DVLD_Data_Access_Layer;
 using DVLD_Presentation_Layer;
 using System;
 using System.Collections.Generic;
@@ -7,6 +7,7 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
+using static DVLD_Data_Access_Layer.clsUserPermissionsData;
 
 namespace DVLD_Bussiness_Layer
 {
@@ -31,7 +32,7 @@ namespace DVLD_Bussiness_Layer
         /// Gets the permission flags assigned to the user.
         /// Each permission is represented by a bit flag.
         /// </summary>
-        public long Permisions { get; private set; }
+        public long Permisions { get; set; }
 
         /// <summary>
         /// Specifies whether the permission record is new or existing.
@@ -82,10 +83,7 @@ namespace DVLD_Bussiness_Layer
             this.Permisions = Permisions;
             _Mode = enMode.UpdateMode;
 
-            if (this.Permisions == -1)
-            {
-                this.Permisions = _AdminPermissisonNumber();
-            }
+     
         }
 
         /// <summary>
@@ -101,7 +99,7 @@ namespace DVLD_Bussiness_Layer
         public static async Task<clsUserPermissions> FindAsync(
             int UserPermisionsID)
         {
-            clsUserPermissionsData.stUserPermissionsInfo Result =
+            clsUserPermissionsData.clsUserPermissionsInfo Result =
                 await clsUserPermissionsData.GetPermissionsByIDAsync(
                     UserPermisionsID);
 
@@ -119,7 +117,7 @@ namespace DVLD_Bussiness_Layer
         public static clsUserPermissions Find(
     int UserPermisionsID)
         {
-            clsUserPermissionsData.stUserPermissionsInfo Result =
+            clsUserPermissionsData.clsUserPermissionsInfo Result =
                  clsUserPermissionsData.GetPermissionsByID(
                     UserPermisionsID);
 
@@ -146,10 +144,12 @@ namespace DVLD_Bussiness_Layer
         /// A task representing the asynchronous operation. The task result
         /// contains the user's permission record if found; otherwise, null.
         /// </returns>
+        /// 
+
         public static clsUserPermissions FindByUserID(
             int UserID)
         {
-            clsUserPermissionsData.stUserPermissionsInfo Result =
+            clsUserPermissionsData.clsUserPermissionsInfo Result =
                  clsUserPermissionsData.GetPermissionsByUserID(
                     UserID);
 
@@ -167,7 +167,7 @@ namespace DVLD_Bussiness_Layer
         public static async Task<clsUserPermissions> FindByUserIDAsync(
      int UserID)
         {
-            clsUserPermissionsData.stUserPermissionsInfo Result =
+            clsUserPermissionsData.clsUserPermissionsInfo Result =
                 await clsUserPermissionsData.GetPermissionsByUserIDAsync(
                     UserID);
 
@@ -182,6 +182,23 @@ namespace DVLD_Bussiness_Layer
             return null;
         }
 
+        /// <summary>
+        /// Removes the current role's permissions from the user's permission set
+        /// when those role permissions are present.
+        /// </summary>
+        public async Task<long> RemoveCurrentRolePermissionsNumberFromPermissions(int RoleID)
+        {
+            long[] RolePermitions = await clsUserPermissions.GetListOfRolePermissions(RoleID);
+
+            for (int i = 0; i < RolePermitions.Length; i++)
+            {
+                if ((RolePermitions[i] & Permisions) == RolePermitions[i])
+                {
+                    RemovePermission((clsUserPermissions.enPermissions)RolePermitions[i]);
+                }
+            }
+            return Permisions;
+        }
         /// <summary>
         /// Retrieves the permission bitmask associated with a user.
         /// </summary>
@@ -219,7 +236,7 @@ namespace DVLD_Bussiness_Layer
         /// </param>
         public void RemovePermission(enPermissions permissionToRemove)
         {
-            Permisions &= ~(long)permissionToRemove;
+            this.Permisions &= ~(long)permissionToRemove;
         }
 
         /// <summary>
@@ -274,8 +291,7 @@ namespace DVLD_Bussiness_Layer
             long RolePermissions = Role.Permissions;
             List<long> RolePermissionsList = new List<long>();
 
-            foreach (enPermissions Permission in Enum.GetValues(
-                typeof(enPermissions)))
+            foreach (enPermissions Permission in Enum.GetValues( typeof(enPermissions)))
             {
                 long PermissionValue = (long)Permission;
 
@@ -375,9 +391,9 @@ namespace DVLD_Bussiness_Layer
             ViewApplications = 128,
 
             /// <summary>
-            /// Allows managing new local driving license applications.
+            /// Allows managing local driving license applications.
             /// </summary>
-            ManageNewLocalDrivingLicenseApplications = 256,
+            ManageLocalDrivingLicenseApplications = 256,
 
             /// <summary>Allows editing application types.</summary>
             EditApplicationType = 512,
@@ -390,11 +406,6 @@ namespace DVLD_Bussiness_Layer
 
             /// <summary>Allows cancelling applications.</summary>
             CancellApplication = 4096,
-
-            // Local Licenses
-
-            /// <summary>Allows managing local driving licenses.</summary>
-            ManageLocalLicenses = 8192,
 
             /// <summary>Allows viewing drivers.</summary>
             ViewDrivers = 16384,
@@ -511,6 +522,8 @@ namespace DVLD_Bussiness_Layer
         /// </returns>
         private bool _IsHasPermission(enPermissions permission)
         {
+            if(IsAdmin())
+                return true;
             return (Permisions & (long)permission) == (long)permission;
         }
 
@@ -552,7 +565,7 @@ namespace DVLD_Bussiness_Layer
                 case enPermissions.ViewApplications:
                     return "View Applications";
 
-                case enPermissions.ManageNewLocalDrivingLicenseApplications:
+                case enPermissions.ManageLocalDrivingLicenseApplications:
                     return "Manage New Local Driving License Applications";
 
                 case enPermissions.EditApplicationType:
@@ -566,9 +579,6 @@ namespace DVLD_Bussiness_Layer
 
                 case enPermissions.CancellApplication:
                     return "Cancel Application";
-
-                case enPermissions.ManageLocalLicenses:
-                    return "Manage Local Licenses";
 
                 case enPermissions.ViewDrivers:
                     return "View Drivers";
@@ -659,7 +669,8 @@ namespace DVLD_Bussiness_Layer
 
         public bool IsAdmin()
         {
-            return Permisions == _AdminPermissisonNumber();
+            return   (Permisions == -1);
+            
         }
 
         /// <summary>
@@ -672,10 +683,7 @@ namespace DVLD_Bussiness_Layer
         /// </returns>
         public bool IsAdminLoged()
         {
-            return clsGlobalUserInfo.CurrentLogInUser != null &&
-                   clsGlobalUserInfo.CurrentLogInUser.UserPermissionsInfo != null &&
-                   clsGlobalUserInfo.CurrentLogInUser.UserPermissionsInfo.Permisions
-                   == _AdminPermissisonNumber();
+            return clsGlobalUserInfo.CurrentLogInUser != null && clsGlobalUserInfo.CurrentLogInUser.UserPermissionsInfo != null && clsGlobalUserInfo.CurrentLogInUser.UserPermissionsInfo.IsAdmin();
         }
 
         /// <summary>
@@ -699,14 +707,13 @@ namespace DVLD_Bussiness_Layer
 
     // Applications
     enPermissions.ViewApplications,
-    enPermissions.ManageNewLocalDrivingLicenseApplications,
+    enPermissions.ManageLocalDrivingLicenseApplications,
     enPermissions.EditApplicationType,
     enPermissions.EditApplicationTestType,
     enPermissions.DeleteApplication,
     enPermissions.CancellApplication,
 
     // Local Licenses
-    enPermissions.ManageLocalLicenses,
     enPermissions.ViewDrivers,
     enPermissions.IssueNewDrivingLicense,
     enPermissions.RenewLicense,
